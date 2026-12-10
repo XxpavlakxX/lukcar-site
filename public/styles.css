@@ -48,17 +48,6 @@ input { font-family: inherit; }
 .btn-dark { background: #111; color: var(--gold); border: 2px solid var(--gold); }
 .btn-outline { background: transparent; color: var(--gold); border: 2px solid var(--gold); padding: 10px 20px; }
 .btn-big { font-size: 1.15rem; padding: 16px 36px; }
-.btn-fixed {
-  position: fixed;
-  left: 50%;
-  bottom: 16px;
-  transform: translateX(-50%);
-  z-index: 40;
-  padding: 13px 26px;
-  white-space: nowrap;
-  box-shadow: 0 6px 24px rgba(0, 0, 0, .6);
-}
-.btn-fixed:hover { transform: translateX(-50%) translateY(-2px); }
 .link-btn {
   background: none;
   border: none;
