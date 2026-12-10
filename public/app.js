@@ -34,7 +34,7 @@ function createRobotBox(container, { onVerified, buttonToEnable }) {
   container.innerHTML = `
     <div class="robot-box">
       <label class="robot-check">
-        <input type="checkbox" class="robot-checkbox"> Não sou um robô
+        <input type="checkbox" class="robot-checkbox"> <span>Não sou um robô</span>
       </label>
       <div class="robot-challenge hidden">
         <p class="robot-q"></p>
@@ -120,6 +120,19 @@ function createRobotBox(container, { onVerified, buttonToEnable }) {
 const clientForm = $('#client-form');
 const btnViewCard = $('#btn-view-card');
 const clientMsg = $('#client-msg');
+
+// Máscara do WhatsApp enquanto digita: (51) 99243-5957.
+// O servidor guarda só os dígitos, então a máscara não muda o cadastro.
+const clientWhatsapp = $('#client-whatsapp');
+if (clientWhatsapp) {
+  clientWhatsapp.addEventListener('input', () => {
+    const d = clientWhatsapp.value.replace(/\D/g, '').slice(0, 11);
+    if (d.length > 7) clientWhatsapp.value = `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
+    else if (d.length > 2) clientWhatsapp.value = `(${d.slice(0, 2)}) ${d.slice(2)}`;
+    else if (d.length > 0) clientWhatsapp.value = `(${d}`;
+    else clientWhatsapp.value = '';
+  });
+}
 
 createRobotBox($('#robot-client'), { buttonToEnable: btnViewCard });
 
@@ -242,8 +255,10 @@ btnConfirmBook.addEventListener('click', () => {
   if (!selectedDate || !selectedTime) return;
   const [y, m, d] = selectedDate.split('-');
   const dateBr = `${d}/${m}/${y}`;
+  const service = ($('#book-service') || {}).value || '';
   const text =
     `*Olá! Vim pelo site da LukCar e quero agendar uma lavagem.*\n` +
+    (service ? `🛠️ ${service}\n` : '') +
     `📅 ${dateBr}\n` +
     `⏰ ${selectedTime}\n` +
     `✅ Pode confirmar esse horário, se está disponível?`;
