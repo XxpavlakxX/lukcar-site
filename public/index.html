@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LukCar | Estética Automotiva — Gravataí/RS</title>
+  <meta name="description" content="LukCar Estética Automotiva em Gravataí/RS. Lavagem com cuidado e no padrão. A cada 10 lavagens, a 10ª é GRÁTIS. Agende pelo WhatsApp.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- CAPA -->
+  <header class="hero" id="topo">
+    <img src="img/logo.jpg" alt="LukCar — Estética Automotiva" class="hero-logo">
+    <h1>LukCar <span>| Estética Automotiva</span></h1>
+    <p class="tagline">Lavagem com cuidado e no padrão</p>
+    <p class="hero-sub">Gravataí / RS &nbsp;•&nbsp; @_lukcar no Instagram</p>
+    <button class="btn btn-gold btn-big" data-book>Agendar pelo WhatsApp</button>
+  </header>
+
+  <!-- SERVIÇOS -->
+  <section class="section" id="servicos">
+    <h2>Nossos serviços</h2>
+    <div class="services-grid">
+      <article class="service-card">
+        <div class="service-icon">🚗</div>
+        <h3>Lavagem Detalhada</h3>
+        <p>Limpeza completa por dentro e por fora, com atenção a cada detalhe do seu carro.</p>
+      </article>
+      <article class="service-card">
+        <div class="service-icon">✨</div>
+        <h3>Cristalização</h3>
+        <p>Brilho espelhado e proteção duradoura para a pintura.</p>
+      </article>
+      <article class="service-card">
+        <div class="service-icon">🛡️</div>
+        <h3>Vitrificação</h3>
+        <p>Blindagem da pintura com alta resistência e brilho profundo.</p>
+      </article>
+      <article class="service-card">
+        <div class="service-icon">🧼</div>
+        <h3>Higienização</h3>
+        <p>Limpeza interna profunda: bancos, teto, carpetes e ar-condicionado.</p>
+      </article>
+      <article class="service-card">
+        <div class="service-icon">💎</div>
+        <h3>Proteção</h3>
+        <p>Cera e selagem para manter a pintura protegida por muito mais tempo.</p>
+      </article>
+      <article class="service-card">
+        <div class="service-icon">🔧</div>
+        <h3>Polimento</h3>
+        <p>Remoção de riscos superficiais e marcas, devolvendo o brilho original.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- CARTÃO FIDELIDADE (faixa dourada) -->
+  <section class="loyalty" id="fidelidade">
+    <h2>🎉 A cada 10 lavagens, a 10ª é GRÁTIS</h2>
+    <p class="loyalty-sub">Cadastre-se com seu nome e WhatsApp para acompanhar seu cartão fidelidade.</p>
+
+    <div class="loyalty-box">
+      <form id="client-form">
+        <input type="text" id="client-name" placeholder="Seu nome" autocomplete="name" required>
+        <input type="tel" id="client-whatsapp" placeholder="Seu WhatsApp (ex.: 51992435957)" autocomplete="tel" required>
+        <div id="robot-client"></div>
+        <button type="submit" class="btn btn-dark" id="btn-view-card" disabled>Ver meu cartão</button>
+        <p class="form-msg" id="client-msg"></p>
+      </form>
+
+      <div id="stamp-card" class="stamp-card hidden">
+        <h3 id="card-owner">Seu cartão</h3>
+        <div class="stamps" id="stamps"></div>
+        <p class="card-status" id="card-status"></p>
+        <p class="card-free hidden" id="card-free">🎁 Parabéns! Você ganhou a 10ª lavagem GRÁTIS! Mostre este cartão na LukCar para resgatar.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERIA -->
+  <section class="section" id="galeria">
+    <h2>Trabalhos da LukCar</h2>
+    <p class="section-sub">Fotos reais do nosso trabalho — direto do Instagram @_lukcar.</p>
+    <div class="gallery-grid">
+      <figure class="gallery-item"><img src="img/galeria-1.jpg" alt="Higienização interna — interior limpo e detalhado" loading="lazy"><figcaption>Higienização interna</figcaption></figure>
+      <figure class="gallery-item"><img src="img/galeria-2.jpg" alt="Polimento e cristalização" loading="lazy"><figcaption>Polimento e cristalização</figcaption></figure>
+      <figure class="gallery-item"><img src="img/galeria-3.jpg" alt="Lavagem detalhada — carro limpo" loading="lazy"><figcaption>Lavagem detalhada</figcaption></figure>
+      <figure class="gallery-item gallery-styled"><span class="gallery-emoji">✨</span><figcaption>Cristalização</figcaption></figure>
+      <figure class="gallery-item gallery-styled"><span class="gallery-emoji">🛡️</span><figcaption>Vitrificação</figcaption></figure>
+      <figure class="gallery-item gallery-styled"><span class="gallery-emoji">💎</span><figcaption>Proteção</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- DÚVIDAS FREQUENTES -->
+  <section class="section" id="faq">
+    <h2>Dúvidas frequentes</h2>
+    <div class="faq-list">
+      <details>
+        <summary>Preciso agendar horário?</summary>
+        <p>Sim! Agende pelo WhatsApp escolhendo o dia e o horário. Assim seu carro é atendido sem espera.</p>
+      </details>
+      <details>
+        <summary>Como funciona o cartão fidelidade?</summary>
+        <p>A cada lavagem confirmada pelo Lucas, você ganha um carimbo no cartão. Na 10ª lavagem, ela é por nossa conta — grátis!</p>
+      </details>
+      <details>
+        <summary>Quanto tempo demora uma lavagem?</summary>
+        <p>Depende do serviço e do estado do carro. A lavagem detalhada leva em média de 1h30 a 2h. Pergunte no agendamento.</p>
+      </details>
+      <details>
+        <summary>O que é vitrificação?</summary>
+        <p>É uma blindagem da pintura: uma camada protetora que dá brilho profundo e protege contra sol, chuva e sujeira por muito mais tempo.</p>
+      </details>
+      <details>
+        <summary>Onde fica a LukCar?</summary>
+        <p>Em Gravataí/RS. Chame no WhatsApp para confirmar o endereço e o melhor horário.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- LOCALIZAÇÃO -->
+  <section class="section location" id="localizacao">
+    <h2>Onde estamos</h2>
+    <p>📍 Gravataí / RS</p>
+    <p>Agende seu horário pelo WhatsApp e venha conhecer a LukCar.</p>
+    <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&query=LukCar+Est%C3%A9tica+Automotiva+Gravata%C3%AD+RS" target="_blank" rel="noopener">Ver no mapa</a>
+  </section>
+
+  <!-- RODAPÉ -->
+  <footer>
+    <p><strong>LukCar | Estética Automotiva</strong></p>
+    <p>Instagram: <a href="https://www.instagram.com/_lukcar" target="_blank" rel="noopener">@_lukcar</a> &nbsp;•&nbsp; WhatsApp: <a href="https://wa.me/5551992435957" target="_blank" rel="noopener">(51) 99243-5957</a></p>
+    <p><button class="link-btn" id="open-owner">Área do Lucas</button></p>
+    <p class="footer-small">© 2026 LukCar — Gravataí/RS</p>
+  </footer>
+
+  <!-- BOTÃO FIXO DE AGENDAMENTO -->
+  <button class="btn btn-gold btn-fixed" data-book>Agendar pelo WhatsApp</button>
+
+  <!-- MODAL DE AGENDAMENTO -->
+  <div class="modal hidden" id="book-modal" role="dialog" aria-modal="true" aria-labelledby="book-title">
+    <div class="modal-card">
+      <button class="modal-close" data-close="book-modal" aria-label="Fechar">✕</button>
+      <h3 id="book-title">Agendar lavagem</h3>
+      <p>Escolha o dia e o horário:</p>
+      <label>Data
+        <input type="date" id="book-date">
+      </label>
+      <div class="slots" id="book-slots"></div>
+      <p class="form-msg" id="book-msg"></p>
+      <button class="btn btn-gold" id="btn-confirm-book" disabled>Confirmar no WhatsApp</button>
+    </div>
+  </div>
+
+  <!-- MODAL DA ÁREA DO LUCAS -->
+  <div class="modal hidden" id="owner-modal" role="dialog" aria-modal="true" aria-labelledby="owner-title">
+    <div class="modal-card modal-wide">
+      <button class="modal-close" data-close="owner-modal" aria-label="Fechar">✕</button>
+      <h3 id="owner-title">Área do Lucas</h3>
+
+      <div id="owner-setup" class="hidden">
+        <p><strong>Primeiro acesso:</strong> crie sua senha de dono. Ela precisa ter no mínimo 6 caracteres, com letras e números.</p>
+        <div id="robot-owner-setup"></div>
+        <input type="password" id="setup-pass" placeholder="Crie sua senha" autocomplete="new-password">
+        <input type="password" id="setup-pass2" placeholder="Confirme a senha" autocomplete="new-password">
+        <button class="btn btn-gold" id="btn-setup" disabled>Criar senha</button>
+        <p class="form-msg" id="setup-msg"></p>
+      </div>
+
+      <div id="owner-login" class="hidden">
+        <p>Digite sua senha de dono para entrar.</p>
+        <div id="robot-owner-login"></div>
+        <input type="password" id="login-pass" placeholder="Sua senha" autocomplete="current-password">
+        <button class="btn btn-gold" id="btn-login" disabled>Entrar</button>
+        <p class="form-msg" id="login-msg"></p>
+      </div>
+
+      <div id="owner-panel" class="hidden">
+        <div class="owner-tools">
+          <button class="btn btn-outline" id="btn-refresh-clients">Atualizar lista</button>
+          <button class="btn btn-outline" id="btn-show-change-pass">Alterar senha</button>
+          <button class="btn btn-outline" id="btn-owner-logout">Sair</button>
+        </div>
+        <div id="change-pass" class="hidden">
+          <input type="password" id="current-pass" placeholder="Senha atual" autocomplete="current-password">
+          <input type="password" id="new-pass" placeholder="Nova senha (letras e números, mín. 6)" autocomplete="new-password">
+          <button class="btn btn-gold" id="btn-change-pass">Salvar nova senha</button>
+          <p class="form-msg" id="change-pass-msg"></p>
+        </div>
+        <div id="owner-clients"></div>
+        <p class="form-msg" id="owner-msg"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOGOS DE ARTIFÍCIO -->
+  <canvas id="fireworks" class="hidden"></canvas>
+  <div id="congrats" class="congrats hidden">
+    <div class="congrats-card">
+      <div class="congrats-emoji">🎉</div>
+      <h3 id="congrats-title">Parabéns!</h3>
+      <p id="congrats-text">Você ganhou a 10ª lavagem GRÁTIS!</p>
+      <button class="btn btn-gold" id="btn-close-congrats">Fechar</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

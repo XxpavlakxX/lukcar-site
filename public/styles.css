@@ -1,0 +1,372 @@
+/* LukCar | Estética Automotiva — preto #0a0a0a e dourado #d4af37 */
+:root {
+  --black: #0a0a0a;
+  --black-2: #141414;
+  --black-3: #1e1e1e;
+  --gold: #d4af37;
+  --gold-light: #f0d060;
+  --gold-dark: #a8862a;
+  --white: #f5f5f5;
+  --muted: #b8b8b8;
+  --green: #25d366;
+  --red: #e5484d;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.55;
+}
+
+img { max-width: 100%; display: block; }
+a { color: var(--gold); }
+button { font-family: inherit; cursor: pointer; }
+input { font-family: inherit; }
+
+.hidden { display: none !important; }
+
+/* ---------- Botões ---------- */
+.btn {
+  display: inline-block;
+  border: none;
+  border-radius: 999px;
+  padding: 14px 28px;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+.btn-gold { background: var(--gold); color: #111; box-shadow: 0 4px 18px rgba(212, 175, 55, .35); }
+.btn-gold:hover { background: var(--gold-light); }
+.btn-dark { background: #111; color: var(--gold); border: 2px solid var(--gold); }
+.btn-outline { background: transparent; color: var(--gold); border: 2px solid var(--gold); padding: 10px 20px; }
+.btn-big { font-size: 1.15rem; padding: 16px 36px; }
+.btn-fixed {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  z-index: 40;
+  padding: 13px 26px;
+  white-space: nowrap;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, .6);
+}
+.btn-fixed:hover { transform: translateX(-50%) translateY(-2px); }
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--gold);
+  font-size: 1rem;
+  text-decoration: underline;
+  padding: 4px 0;
+}
+
+/* ---------- Capa ---------- */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 20px 90px;
+  background: radial-gradient(ellipse at center 30%, #1c1a10 0%, var(--black) 65%);
+}
+.hero-logo {
+  width: min(78vw, 340px);
+  height: auto;
+  border-radius: 50%;
+  border: 4px solid var(--gold);
+  box-shadow: 0 0 60px rgba(212, 175, 55, .35);
+  margin-bottom: 28px;
+}
+.hero h1 { font-size: clamp(1.9rem, 5vw, 3rem); letter-spacing: .5px; }
+.hero h1 span { color: var(--gold); font-size: .62em; display: block; margin-top: 4px; }
+.tagline { font-size: 1.25rem; color: var(--gold-light); margin: 14px 0 6px; font-weight: 600; }
+.hero-sub { color: var(--muted); margin-bottom: 30px; }
+
+/* ---------- Seções ---------- */
+.section { padding: 70px 20px; max-width: 1080px; margin: 0 auto; }
+.section h2 {
+  text-align: center;
+  font-size: clamp(1.5rem, 4vw, 2.1rem);
+  margin-bottom: 10px;
+  color: var(--gold);
+}
+.section-sub { text-align: center; color: var(--muted); margin-bottom: 34px; }
+
+/* ---------- Serviços ---------- */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+  margin-top: 30px;
+}
+.service-card {
+  background: var(--black-2);
+  border: 1px solid #2a2a2a;
+  border-top: 3px solid var(--gold);
+  border-radius: 14px;
+  padding: 26px 22px;
+}
+.service-card h3 { color: var(--gold); margin: 12px 0 8px; }
+.service-card p { color: var(--muted); font-size: .95rem; }
+.service-icon { font-size: 2rem; }
+
+/* ---------- Fidelidade (faixa dourada) ---------- */
+.loyalty {
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold) 45%, var(--gold-light));
+  color: #111;
+  padding: 64px 20px;
+  text-align: center;
+}
+.loyalty h2 { font-size: clamp(1.5rem, 4vw, 2.1rem); margin-bottom: 8px; }
+.loyalty-sub { margin-bottom: 28px; font-weight: 600; }
+.loyalty-box { max-width: 560px; margin: 0 auto; }
+#client-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: rgba(255, 255, 255, .92);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, .25);
+}
+#client-form input,
+#owner-modal input,
+#book-modal input[type="date"] {
+  width: 100%;
+  padding: 13px 14px;
+  border: 2px solid #ccc;
+  border-radius: 10px;
+  font-size: 1rem;
+  background: #fff;
+  color: #111;
+}
+#client-form input:focus,
+#owner-modal input:focus { border-color: var(--gold-dark); outline: none; }
+.form-msg { min-height: 1.2em; font-size: .92rem; font-weight: 600; }
+.form-msg.error { color: var(--red); }
+.form-msg.ok { color: #1a7a3a; }
+#owner-modal .form-msg.error { color: var(--red); }
+
+.stamp-card {
+  margin-top: 22px;
+  background: #111;
+  color: var(--white);
+  border-radius: 16px;
+  padding: 26px 22px;
+  border: 3px solid var(--gold);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, .35);
+}
+.stamp-card h3 { color: var(--gold); margin-bottom: 16px; }
+.stamps {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  max-width: 380px;
+  margin: 0 auto 16px;
+}
+.stamp {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px dashed #666;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  color: #777;
+  font-size: 1.05rem;
+}
+.stamp.done {
+  border-style: solid;
+  border-color: var(--gold);
+  background: var(--gold);
+  color: #111;
+}
+.stamp.free { border-color: var(--green); color: var(--green); font-size: 1.3rem; }
+.stamp.free.done { background: var(--green); color: #fff; border-color: var(--green); }
+.card-status { color: var(--muted); }
+.card-free { color: var(--green); font-weight: 700; margin-top: 10px; }
+
+/* ---------- Verificação de robô ---------- */
+.robot-box {
+  background: #f4f4f4;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 12px 14px;
+  text-align: left;
+  color: #111;
+}
+.robot-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+}
+.robot-check input { width: 22px; height: 22px; accent-color: var(--gold-dark); cursor: pointer; }
+.robot-question { margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.robot-question input { flex: 1; min-width: 110px; }
+.robot-question .btn { padding: 10px 18px; }
+.robot-done { color: #1a7a3a; font-weight: 700; margin-top: 8px; }
+.robot-error { color: var(--red); font-weight: 600; margin-top: 8px; }
+
+/* ---------- Galeria ---------- */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+  margin-top: 30px;
+}
+.gallery-item {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #2a2a2a;
+  background: var(--black-2);
+}
+.gallery-item img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.gallery-item figcaption { padding: 12px; text-align: center; color: var(--gold); font-weight: 600; }
+.gallery-styled {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 35%, #2a2410, var(--black-2));
+}
+.gallery-emoji { font-size: 3.4rem; }
+
+/* ---------- FAQ ---------- */
+.faq-list { max-width: 760px; margin: 26px auto 0; display: flex; flex-direction: column; gap: 12px; }
+.faq-list details {
+  background: var(--black-2);
+  border: 1px solid #2a2a2a;
+  border-radius: 12px;
+  padding: 16px 20px;
+}
+.faq-list summary { cursor: pointer; font-weight: 700; color: var(--gold); }
+.faq-list p { margin-top: 10px; color: var(--muted); }
+
+/* ---------- Localização / rodapé ---------- */
+.location { text-align: center; }
+.location p { margin-bottom: 8px; }
+.location .btn { margin-top: 14px; }
+footer {
+  border-top: 1px solid #2a2a2a;
+  text-align: center;
+  padding: 40px 20px 110px;
+  color: var(--muted);
+}
+footer p { margin-bottom: 8px; }
+.footer-small { font-size: .85rem; }
+
+/* ---------- Modais ---------- */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, .75);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 40px 16px;
+  z-index: 60;
+  overflow-y: auto;
+}
+.modal-card {
+  position: relative;
+  background: var(--black-2);
+  border: 1px solid var(--gold);
+  border-radius: 16px;
+  padding: 28px 24px;
+  width: 100%;
+  max-width: 480px;
+}
+.modal-wide { max-width: 640px; }
+.modal-card h3 { color: var(--gold); margin-bottom: 12px; }
+.modal-card p { color: var(--muted); margin-bottom: 12px; }
+.modal-card label { display: block; color: var(--muted); margin: 12px 0 6px; font-weight: 600; }
+.modal-card input { margin-bottom: 10px; }
+.modal-card .btn { margin-top: 8px; }
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 1.2rem;
+}
+.slots { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+.slot {
+  border: 2px solid #444;
+  background: var(--black-3);
+  color: var(--white);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-weight: 600;
+}
+.slot.selected { border-color: var(--gold); background: var(--gold); color: #111; }
+
+/* ---------- Área do Lucas ---------- */
+.owner-tools { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.owner-tools .btn { padding: 9px 16px; font-size: .92rem; }
+#change-pass { background: var(--black-3); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+.owner-client {
+  background: var(--black-3);
+  border: 1px solid #2a2a2a;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+}
+.owner-client .oc-head { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.owner-client .oc-name { font-weight: 700; }
+.owner-client .oc-wa { color: var(--muted); font-size: .9rem; }
+.owner-client .oc-stamps { color: var(--gold); font-weight: 700; margin: 6px 0 10px; }
+.owner-client .oc-free { color: var(--green); font-weight: 700; }
+.owner-client .oc-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.owner-client .oc-actions .btn { padding: 8px 14px; font-size: .9rem; }
+
+/* ---------- Fogos ---------- */
+#fireworks {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+}
+.congrats {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  pointer-events: none;
+}
+.congrats-card {
+  background: #111;
+  border: 3px solid var(--gold);
+  border-radius: 20px;
+  padding: 34px 30px;
+  text-align: center;
+  max-width: 420px;
+  box-shadow: 0 10px 50px rgba(0, 0, 0, .7);
+  pointer-events: auto;
+}
+.congrats-emoji { font-size: 3rem; }
+.congrats-card h3 { color: var(--gold); font-size: 1.6rem; margin: 10px 0; }
+.congrats-card p { color: var(--white); margin-bottom: 18px; }
+
+@media (max-width: 520px) {
+  .stamps { grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .hero { padding-bottom: 110px; }
+}
